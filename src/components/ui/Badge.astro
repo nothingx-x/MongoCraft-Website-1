@@ -1,0 +1,25 @@
+---
+interface Props {
+    text: string
+}
+---
+<div class="badge">
+    <span>{Astro.props.text}</span>
+</div>
+
+<style lang="sass">
+.badge
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: center
+    gap: torem(2)
+    background-color: $color-theme-1
+    border-radius: 4px
+    padding: torem(4) torem(12)
+
+    span
+        text-align: center
+        font-size: torem(10)
+        color: white
+</style>
