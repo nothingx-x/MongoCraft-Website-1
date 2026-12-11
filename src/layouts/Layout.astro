@@ -1,6 +1,7 @@
 ---
 import Header from "@/components/ui/Header.astro";
 import "../styles/global.sass";
+import ChangeLogButton from "@/components/home/changelog-btn/ChangeLogButton.astro";
 ---
 
 <!doctype html>
@@ -19,5 +20,6 @@ import "../styles/global.sass";
     <main class="main-container">
       <slot />
     </main>
+    <ChangeLogButton />
   </body>
 </html>
