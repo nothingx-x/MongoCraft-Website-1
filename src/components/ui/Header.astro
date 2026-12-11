@@ -4,21 +4,13 @@ import Button from "./Button";
 import FontAwesomeIcon from "./FontAwesomeIcon.astro";
 import { faMoon } from "@fortawesome/free-solid-svg-icons/faMoon";
 import { faGripLines } from "@fortawesome/free-solid-svg-icons/faGripLines";
+import Logo from "./Logo.astro";
 ---
 
 <header class="header">
   <div class="header-container">
     <!-- logo -->
-    <div class="header__logo">
-      <img
-        class="logo-img"
-        src="/mongocraft-logo.png"
-        alt="لوگوی مونگو کرفت"
-        width="40rem"
-        height="40rem"
-      />
-      <span>مونگو کرفت</span>
-    </div>
+    <Logo />
 
     <!-- navigation -->
     <nav class="header__navigation">
