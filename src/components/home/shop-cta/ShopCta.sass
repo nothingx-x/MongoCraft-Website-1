@@ -1,0 +1,21 @@
+@use 'sass:color'
+.shop-cta
+    width: 100%
+    min-height: 20vh
+    padding: torem(12) 0
+    margin-top: torem(80)
+    background-color: $color-theme-1
+    border-radius: 4px
+    box-shadow: 1px 2px 2px 0 rgba(0, 0, 0, 0.2)
+    gap: torem(10)
+
+    .badge
+        background-color: color.adjust($color-theme-1, $lightness: -10%)
+
+    &__header, &__lead
+        color: white
+
+    &__lead
+        max-width: torem(800)
+        text-align: center
+        text-wrap: balance

@@ -1,0 +1,16 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import "./ShopCta.sass";
+import Button from "@/components/ui/Button";
+---
+
+<section class="section shop-cta">
+  <Badge text="SHOP" />
+  <h2 class="shop-cta__header">فروشگاه</h2>
+  <p class="shop-cta__lead">
+    اگر می خواهید از سرور ما حمایت کنید از فروشگاه محصول بخرید.
+  </p>
+  <Button as="a" href={"/shop"} variant="secondary">
+    خرید
+  </Button>
+</section>

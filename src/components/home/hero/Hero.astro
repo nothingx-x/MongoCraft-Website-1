@@ -5,16 +5,20 @@ import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
 import { faIdCard } from "@fortawesome/free-solid-svg-icons/faIdCard";
 import { faTelegram } from "@fortawesome/free-brands-svg-icons/faTelegram";
 import Badge from "@/components/ui/Badge.astro";
+import { Image } from "astro:assets";
 ---
 
 <section class="section hero" aria-labelledby="hero__header">
-  <img
+  <Image
     class="hero__image"
     src="/hero-image.png"
     alt="تصویر مونگو کرفت"
     width="1920"
     height="1080"
+    quality={"low"}
+    loading={"lazy"}
   />
+
   <Badge text="MONGOCRAFT" />
   <h1 id="hero__header" class="hero__header">
     <span class="hero__header-brand">مونگو کرفت</span>، سرور MMORPG ماینکرفت
