@@ -1,0 +1,40 @@
+---
+import { faTelegram } from "@fortawesome/free-brands-svg-icons/faTelegram";
+import FontAwesomeIcon from "./FontAwesomeIcon.astro";
+import Logo from "./Logo.astro";
+import { faDiscord } from "@fortawesome/free-brands-svg-icons/faDiscord";
+import { faGithub } from "@fortawesome/free-brands-svg-icons/faGithub";
+import { faYoutube } from "@fortawesome/free-brands-svg-icons/faYoutube";
+---
+
+<footer class="footer">
+  <Logo />
+  <nav class="footer__nav">
+    <ul>
+      <li>
+        <a href="/">خانه</a>
+      </li>
+      <li>
+        <a href="/">خانه</a>
+      </li>
+      <li>
+        <a href="/">خانه</a>
+      </li>
+      <li>
+        <a href="/">خانه</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="footer__middle">
+    <div class="footer__socials">
+      <FontAwesomeIcon icon={faTelegram} />
+      <FontAwesomeIcon icon={faDiscord} />
+      <FontAwesomeIcon icon={faGithub} />
+      <FontAwesomeIcon icon={faYoutube} />
+    </div>
+    <span>مونگو کرفت، سرور ماینکرفتی ایرانی</span>
+  </div>
+
+  <span class="footer__credit">طراحی با عشق و چای - 1405</span>
+</footer>

@@ -2,6 +2,8 @@
 import Badge from "@/components/ui/Badge.astro";
 import "./ShopCta.sass";
 import Button from "@/components/ui/Button";
+import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
+import { faWallet } from "@fortawesome/free-solid-svg-icons/faWallet";
 ---
 
 <section class="section shop-cta">
@@ -11,6 +13,7 @@ import Button from "@/components/ui/Button";
     اگر می خواهید از سرور ما حمایت کنید از فروشگاه محصول بخرید.
   </p>
   <Button as="a" href={"/shop"} variant="secondary">
+    <FontAwesomeIcon icon={faWallet} />
     خرید
   </Button>
 </section>

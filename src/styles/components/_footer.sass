@@ -1,0 +1,41 @@
+@use 'sass:color'
+@use '../abstracts' as *
+.footer
+    display: flex
+    flex-direction: column
+    padding: torem(8) torem(16)
+    background-color: $color-theme-1
+
+    &__nav
+        margin-top: torem(18)
+        ul
+            display: flex
+            gap: torem(10)
+        li
+            list-style: none
+        a
+            text-decoration: none
+            &:visited
+                color: white
+
+    &__middle
+        display: flex
+        flex-direction: column-reverse
+        align-items: center
+        justify-content: space-between
+        color: white
+        margin-top: torem(18)
+        gap: torem(32)
+        @include media-up($breakpoint-md)
+            flex-direction: row-reverse
+    &__socials
+        align-self: flex-end
+        display: flex
+        gap: torem(10)
+        color: white
+        font-size: torem(24)
+
+    &__credit
+        align-self: center
+        font-size: torem(16)
+        color: color.adjust($color-theme-1, $lightness: -20%)
