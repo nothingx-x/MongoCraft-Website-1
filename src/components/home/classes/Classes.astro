@@ -1,0 +1,12 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import "./Classes.sass";
+import { ClassesClient } from "./ClassesClient";
+---
+
+<section class="section classes">
+  <Badge text="CLASSES" />
+  <h2 class="classes__header">نقش های مونگو</h2>
+  <p class="classes__lead">نقش خودت را انتخاب کن و قابلیت هایش را ببین</p>
+  <ClassesClient client:load />
+</section>
