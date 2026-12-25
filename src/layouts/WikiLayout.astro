@@ -1,21 +1,21 @@
 ---
 import Layout from "./Layout.astro";
-import WikiSidebar from "@/components/wiki/WikiSidebar.tsx";
-import type { WikiSidebarItem } from "@/components/wiki/WikiSidebar.tsx";
+import Sidebar from "@/components/ui/sidebar/Sidebar.tsx";
+import type { SidebarItem } from "@/components/ui/sidebar/Sidebar.tsx";
 import "@/styles/pages/wiki.sass";
 
 interface Props {
-  sidebarItems: WikiSidebarItem[];
+  sidebarItems: SidebarItem[];
   heading?: string;
 }
 
-const { sidebarItems, heading } = Astro.props;
+const { sidebarItems, heading = "فهرست آموزش‌ها" } = Astro.props;
 ---
 
 <Layout>
   <div class="wiki-page">
     <div class="wiki-page__layout">
-      <WikiSidebar items={sidebarItems} heading={heading} client:load />
+      <Sidebar items={sidebarItems} heading={heading} id="wiki-sidebar" client:load />
       <div class="wiki-page__main">
         <slot />
       </div>

@@ -1,6 +1,6 @@
 @use 'sass:color'
 
-.wiki-sidebar-toggle-button
+.sidebar-toggle-button
   grid-area: toggle
   justify-self: start
   margin-block-start: torem(76)
@@ -9,7 +9,7 @@
   &[aria-expanded='true']
     background-color: color.adjust($color-theme-2, $lightness: -6%)
 
-.wiki-sidebar-collapse
+.sidebar-collapse
   grid-area: sidebar
   display: grid
   grid-template-rows: 0fr
@@ -27,7 +27,7 @@
     opacity: 1
     pointer-events: auto
 
-.wiki-sidebar-backdrop
+.sidebar-backdrop
   position: fixed
   inset: 0
   z-index: 29
@@ -40,7 +40,7 @@
     opacity: 1
     pointer-events: auto
 
-.wiki-sidebar-collapse.is-portal
+.sidebar-collapse.is-portal
   position: fixed
   inset: 0
   z-index: 30
@@ -54,7 +54,7 @@
   pointer-events: none
   transition: none
 
-  .wiki-sidebar
+  .sidebar
     position: absolute
     top: 0
     right: 0
@@ -71,11 +71,11 @@
     pointer-events: none
     margin-block: 0
 
-    .wiki-sidebar
+    .sidebar
       pointer-events: auto
       transform: translateX(0)
 
-.wiki-sidebar
+.sidebar
   display: flex
   flex-direction: column
   gap: torem(12)
@@ -143,25 +143,25 @@
       border-inline-start-color: white
       background-color: rgba(255, 255, 255, 0.18)
 
-.wiki-sidebar-collapse.is-open .wiki-sidebar__list
+.sidebar-collapse.is-open .sidebar__list
   opacity: 1
   transform: none
 
 @media (prefers-reduced-motion: reduce)
-  .wiki-sidebar-toggle-button,
-  .wiki-sidebar-collapse,
-  .wiki-sidebar-collapse.is-portal,
-  .wiki-sidebar-collapse.is-portal .wiki-sidebar,
-  .wiki-sidebar-backdrop,
-  .wiki-sidebar__list,
-  .wiki-sidebar__link
+  .sidebar-toggle-button,
+  .sidebar-collapse,
+  .sidebar-collapse.is-portal,
+  .sidebar-collapse.is-portal .sidebar,
+  .sidebar-backdrop,
+  .sidebar__list,
+  .sidebar__link
     transition: none
 
 @include media-up($breakpoint-lg)
-  .wiki-sidebar-toggle-button
+  .sidebar-toggle-button
     display: none
 
-  .wiki-sidebar-collapse
+  .sidebar-collapse
     position: sticky
     top: torem(12)
     z-index: 9
@@ -177,10 +177,10 @@
     &.is-open
       grid-template-rows: none
 
-  .wiki-sidebar__close
+  .sidebar__close
     display: none
 
-  .wiki-sidebar
+  .sidebar
     height: 100%
     overflow-y: auto
     gap: torem(14)

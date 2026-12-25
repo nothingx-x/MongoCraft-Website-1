@@ -1,30 +1,35 @@
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useId, useState } from "preact/hooks";
 import { createPortal } from "preact/compat";
 import FontAwesomePreact from "@/components/ui/FontAwesomePreact";
 import { faBars } from "@fortawesome/free-solid-svg-icons/faBars";
 import { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
-import "./WikiSidebar.sass";
+import "./Sidebar.sass";
 import Button from "@/components/ui/Button.tsx";
 
-export interface WikiSidebarItem {
+export interface SidebarItem {
   title: string;
   href: string;
 }
 
 interface Props {
-  items: WikiSidebarItem[];
+  items: SidebarItem[];
   heading?: string;
+  id?: string;
 }
 
 // mobile and tablets
 const MOBILE_QUERY = "(max-width: 1023px)";
 
-export default function WikiSidebar({
+export default function Sidebar({
   items,
-  heading = "فهرست آموزش‌ها",
+  heading = "فهرست",
+  id,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const generatedId = useId();
+  const sidebarId = id ?? `sidebar-${generatedId}`;
+  const headingId = `${sidebarId}-heading`;
 
   useEffect(() => {
     const media = window.matchMedia(MOBILE_QUERY);
@@ -56,12 +61,12 @@ export default function WikiSidebar({
   // base
   const sidebar = (
     <aside
-      id="wiki-sidebar"
-      class="wiki-sidebar"
-      aria-labelledby="wiki-sidebar-heading"
+      id={sidebarId}
+      class="sidebar"
+      aria-labelledby={headingId}
     >
-      <div class="wiki-sidebar__top">
-        <h2 id="wiki-sidebar-heading" class="wiki-sidebar__heading">
+      <div class="sidebar__top">
+        <h2 id={headingId} class="sidebar__heading">
           {heading}
         </h2>
         {isSmallScreen && (
@@ -69,24 +74,24 @@ export default function WikiSidebar({
             type="button"
             variant={"secondary"}
             size={"rounded"}
-            class="wiki-sidebar__close"
+            class="sidebar__close"
             onClick={() => setIsOpen(false)}
-            aria-label="بستن فهرست آموزش‌ها"
+            aria-label={`بستن ${heading}`}
           >
             <FontAwesomePreact icon={faXmark} />
           </Button>
         )}
       </div>
-      <nav class="wiki-sidebar__nav" aria-label={heading}>
-        <ul class="wiki-sidebar__list">
+      <nav class="sidebar__nav" aria-label={heading}>
+        <ul class="sidebar__list">
           {items.map((item) => (
-            <li class="wiki-sidebar__item">
+            <li class="sidebar__item">
               <a
-                class="wiki-sidebar__link"
+                class="sidebar__link"
                 href={item.href}
                 onClick={() => setIsOpen(false)}
               >
-                <span class="wiki-sidebar__title">{item.title}</span>
+                <span class="sidebar__title">{item.title}</span>
               </a>
             </li>
           ))}
@@ -98,12 +103,12 @@ export default function WikiSidebar({
   return (
     <>
       <Button
-        className="wiki-sidebar-toggle-button"
+        className="sidebar-toggle-button"
         variant={"secondary"}
         size={"rounded"}
         onClick={() => setIsOpen((open) => !open)}
-        aria-label={isOpen ? "بستن فهرست آموزش‌ها" : "نمایش فهرست آموزش‌ها"}
-        aria-controls="wiki-sidebar"
+        aria-label={isOpen ? `بستن ${heading}` : `نمایش ${heading}`}
+        aria-controls={sidebarId}
         aria-expanded={isOpen}
       >
         <FontAwesomePreact icon={faBars} />
@@ -113,11 +118,11 @@ export default function WikiSidebar({
         createPortal(
           <>
             <div
-              class={`wiki-sidebar-backdrop${isOpen ? " is-open" : ""}`}
+              class={`sidebar-backdrop${isOpen ? " is-open" : ""}`}
               onClick={() => setIsOpen(false)}
             />
             <div
-              class={`wiki-sidebar-collapse is-portal${isOpen ? " is-open" : ""}`}
+              class={`sidebar-collapse is-portal${isOpen ? " is-open" : ""}`}
             >
               {sidebar}
             </div>
@@ -125,7 +130,7 @@ export default function WikiSidebar({
           document.body,
         )
       ) : (
-        <div class="wiki-sidebar-collapse">{sidebar}</div>
+        <div class="sidebar-collapse">{sidebar}</div>
       )}
     </>
   );
