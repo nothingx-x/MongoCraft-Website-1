@@ -1,0 +1,319 @@
+@use '../abstracts' as *
+
+.account-page
+  display: flex
+  flex-direction: column
+  gap: torem(24)
+  width: 100%
+  padding-block: torem(96) torem(56)
+
+  &__header
+    display: flex
+    flex-direction: column
+    align-items: center
+    gap: torem(12)
+    max-width: torem(720)
+    margin-inline: auto
+    text-align: center
+
+  &__title
+    font-weight: 800
+    text-wrap: balance
+
+  &__lead
+    color: $color-text
+    background: $color-bg-2
+    padding: torem(4) torem(8)
+    border-radius: 12px
+    line-height: 2
+    text-wrap: balance
+
+  &__layout
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: torem(20)
+    align-items: start
+
+  @include media-up($breakpoint-md)
+    gap: torem(32)
+    padding-block: torem(116) torem(80)
+
+  @include media-up($breakpoint-lg)
+    &__layout
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+      gap: torem(24)
+
+.account-profile
+  display: flex
+  flex-direction: column
+  align-items: stretch
+  gap: torem(16)
+  padding: torem(20)
+  border: 1px solid rgba($color-theme-1, 0.18)
+  border-radius: 12px
+  background: linear-gradient(135deg, rgba($color-theme-1, 0.12), $color-bg-2 65%)
+
+  &__identity
+    display: flex
+    align-items: center
+    gap: torem(14)
+    min-width: 0
+
+  &__avatar
+    flex: 0 0 auto
+    display: flex
+    align-items: center
+    justify-content: center
+    width: torem(64)
+    height: torem(64)
+    border-radius: 50%
+    background-color: $color-theme-1
+    color: white
+    font-size: torem(26)
+    box-shadow: 0 4px 12px rgba($color-theme-1, 0.3)
+
+  &__meta
+    display: flex
+    flex-direction: column
+    gap: torem(6)
+    min-width: 0
+
+  &__name-row
+    display: flex
+    align-items: center
+    flex-wrap: wrap
+    gap: torem(8)
+
+  &__name
+    font-size: $font-size-h2 * 0.85
+    font-weight: 800
+    line-height: 1.4
+    word-break: break-word
+
+  &__rank
+    display: inline-flex
+    align-items: center
+    gap: torem(4)
+    padding: torem(3) torem(8)
+    border-radius: 999px
+    background-color: rgba($color-theme-2, 0.12)
+    color: $color-theme-2
+    font-size: $font-size-small
+    font-weight: 700
+
+    svg
+      width: 0.9em
+      height: 0.9em
+
+  &__status
+    display: flex
+    align-items: center
+    gap: torem(6)
+    margin: 0
+    color: $color-text
+    font-size: $font-size-small * 1.1
+
+  &__dot
+    width: torem(8)
+    height: torem(8)
+    border-radius: 50%
+    background-color: $color-theme-1
+    box-shadow: 0 0 0 3px rgba($color-theme-1, 0.2)
+
+  .button
+    width: 100%
+
+  @include media-up($breakpoint-sm)
+    flex-direction: row
+    align-items: center
+    justify-content: space-between
+    padding: torem(24) torem(28)
+
+    .button
+      width: auto
+
+.account-stats
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: torem(12)
+
+  @include media-up($breakpoint-md)
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+    gap: torem(16)
+
+.account-stat
+  display: flex
+  flex-direction: column
+  align-items: flex-start
+  gap: torem(4)
+  padding: torem(14) torem(16)
+  border: 1px solid rgba($color-theme-1, 0.14)
+  border-radius: 10px
+  background-color: $color-bg-2
+
+  &__icon
+    display: flex
+    align-items: center
+    justify-content: center
+    width: torem(32)
+    height: torem(32)
+    margin-bottom: torem(4)
+    border-radius: 8px
+    background-color: rgba($color-theme-1, 0.12)
+    color: $color-theme-1
+    font-size: torem(14)
+
+  &__label
+    color: $color-text
+    font-size: $font-size-small * 1.1
+
+  &__value
+    font-size: $font-size-h3
+    font-weight: 800
+    line-height: 1.4
+
+.account-card
+  display: flex
+  flex-direction: column
+  gap: torem(16)
+  padding: torem(20)
+  border: 1px solid rgba($color-theme-1, 0.14)
+  border-radius: 12px
+  background-color: $color-bg-2
+
+  &__header
+    display: flex
+    align-items: center
+    gap: torem(10)
+    padding-bottom: torem(14)
+    border-bottom: 1px solid rgba($color-theme-1, 0.14)
+
+  &__icon
+    display: flex
+    align-items: center
+    justify-content: center
+    width: torem(36)
+    height: torem(36)
+    border-radius: 8px
+    background-color: rgba($color-theme-1, 0.12)
+    color: $color-theme-1
+    font-size: torem(15)
+
+  &__title
+    font-size: $font-size-h3 * 1.1
+    font-weight: 800
+
+  @include media-up($breakpoint-md)
+    padding: torem(24)
+
+.account-details
+  display: flex
+  flex-direction: column
+  margin: 0
+
+  &__row
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: torem(12)
+    padding: torem(11) 0
+    border-bottom: 1px dashed rgba($color-theme-1, 0.16)
+
+    &:last-child
+      border-bottom: none
+      padding-bottom: 0
+
+  &__label
+    display: inline-flex
+    align-items: center
+    gap: torem(8)
+    color: $color-text
+    font-size: $font-size-base * 0.95
+
+    svg
+      width: 0.95em
+      height: 0.95em
+      color: $color-theme-1
+
+  &__value
+    margin: 0
+    font-weight: 700
+    word-break: break-word
+    text-align: left
+
+.account-actions
+  display: flex
+  flex-direction: column
+  gap: torem(8)
+  margin: 0
+  padding: 0
+  list-style: none
+
+.account-action
+  display: flex
+  align-items: center
+  gap: torem(12)
+  padding: torem(10) torem(12)
+  border: 1px solid transparent
+  border-radius: 10px
+  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out
+
+  &:hover
+    border-color: rgba($color-theme-1, 0.18)
+    background-color: rgba($color-theme-1, 0.06)
+
+  &__icon
+    flex: 0 0 auto
+    display: flex
+    align-items: center
+    justify-content: center
+    width: torem(34)
+    height: torem(34)
+    border-radius: 8px
+    background-color: rgba($color-theme-1, 0.1)
+    color: $color-theme-1
+    font-size: torem(14)
+
+  &__text
+    display: flex
+    flex-direction: column
+    gap: torem(2)
+    flex: 1 1 auto
+    min-width: 0
+
+  &__title
+    font-size: $font-size-base
+    font-weight: 700
+    line-height: 1.5
+
+  &__description
+    margin: 0
+    color: $color-text
+    font-size: $font-size-small * 1.05
+    line-height: 1.7
+
+  .button
+    flex: 0 0 auto
+
+  &--danger
+    .account-action__icon
+      background-color: rgba($color-error, 0.1)
+      color: $color-error
+
+    .account-action__title
+      color: $color-error
+
+    .button
+      border-color: $color-error
+      color: $color-error
+
+      &:hover:not(:disabled):not([aria-disabled='true'])
+        background-color: $color-error
+        color: white
+
+    &:hover
+      border-color: rgba($color-error, 0.25)
+      background-color: rgba($color-error, 0.05)
+
+  @media (prefers-reduced-motion: reduce)
+    transition: none

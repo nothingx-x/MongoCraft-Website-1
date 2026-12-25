@@ -1,0 +1,197 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Button from "@/components/ui/Button";
+import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
+
+import { faUser } from "@fortawesome/free-solid-svg-icons/faUser";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons/faEnvelope";
+import { faCrown } from "@fortawesome/free-solid-svg-icons/faCrown";
+import { faCalendar } from "@fortawesome/free-solid-svg-icons/faCalendar";
+import { faClock } from "@fortawesome/free-solid-svg-icons/faClock";
+import { faCoins } from "@fortawesome/free-solid-svg-icons/faCoins";
+import { faShieldAlt } from "@fortawesome/free-solid-svg-icons/faShieldAlt";
+import { faKey } from "@fortawesome/free-solid-svg-icons/faKey";
+import { faSignOutAlt } from "@fortawesome/free-solid-svg-icons/faSignOutAlt";
+import { faTrash } from "@fortawesome/free-solid-svg-icons/faTrash";
+import { faShoppingBag } from "@fortawesome/free-solid-svg-icons/faShoppingBag";
+import { faGamepad } from "@fortawesome/free-solid-svg-icons/faGamepad";
+import { faTrophy } from "@fortawesome/free-solid-svg-icons/faTrophy";
+import { faEdit } from "@fortawesome/free-solid-svg-icons/faEdit";
+import { faUsers } from "@fortawesome/free-solid-svg-icons/faUsers";
+
+import "@/styles/pages/account.sass";
+
+const player = {
+  username: "MongoPlayer",
+  email: "player@mongocraft.ir",
+  rank: "اعضای ویژه",
+  id: "MC-48213",
+  joinedAt: "۱۲ مرداد ۱۴۰۳",
+  lastSeen: "۲ ساعت پیش",
+  level: "۲۴",
+  playtime: "۱۲۸ ساعت",
+  coins: "۱۲٬۴۵۰",
+  status: "آنلاین در سرور",
+};
+
+const stats = [
+  { label: "سطح", value: player.level, icon: faTrophy },
+  { label: "زمان بازی", value: player.playtime, icon: faClock },
+  { label: "سکه", value: player.coins, icon: faCoins },
+  { label: "عضویت از", value: player.joinedAt, icon: faCalendar },
+];
+
+const details = [
+  { label: "نام کاربری", value: player.username, icon: faUser },
+  { label: "ایمیل", value: player.email, icon: faEnvelope },
+  { label: "رنک", value: player.rank, icon: faCrown },
+  { label: "شناسه بازیکن", value: player.id, icon: faGamepad },
+  { label: "تاریخ عضویت", value: player.joinedAt, icon: faCalendar },
+  { label: "آخرین ورود", value: player.lastSeen, icon: faClock },
+];
+
+const actions = [
+  {
+    title: "تغییر رمز عبور",
+    description: "رمز عبور حساب خود را به‌روز کنید.",
+    icon: faKey,
+  },
+  {
+    title: "تغییر ایمیل",
+    description: "ایمیل حساب را تغییر داده و تأیید کنید.",
+    icon: faEnvelope,
+  },
+  {
+    title: "تاریخچه خرید",
+    description: "سفارش‌ها و خریدهای فروشگاه را ببینید.",
+    icon: faShoppingBag,
+  },
+  {
+    title: "نشست‌های فعال",
+    description: "دستگاه‌های واردشده به حساب را مدیریت کنید.",
+    icon: faUsers,
+  },
+  {
+    title: "خروج از حساب",
+    description: "در این دستگاه از حساب خود خارج شوید.",
+    icon: faSignOutAlt,
+    danger: false,
+  },
+  {
+    title: "حذف حساب",
+    description: "حساب کاربری خود را برای همیشه حذف کنید.",
+    icon: faTrash,
+    danger: true,
+  },
+];
+---
+
+<Layout>
+  <article class="account-page" aria-labelledby="account-page__title">
+    <header class="account-page__header">
+      <Badge text="ACCOUNT" />
+      <h1 id="account-page__title" class="account-page__title">حساب کاربری</h1>
+      <p class="account-page__lead">
+        اطلاعات بازیکن و کارهایی که می‌توانید با حساب خود انجام دهید.
+      </p>
+    </header>
+
+    <section class="account-profile" aria-label="نمای کلی بازیکن">
+      <div class="account-profile__identity">
+        <div class="account-profile__avatar" aria-hidden="true">
+          <FontAwesomeIcon icon={faUser} />
+        </div>
+        <div class="account-profile__meta">
+          <div class="account-profile__name-row">
+            <h2 class="account-profile__name">{player.username}</h2>
+            <span class="account-profile__rank">
+              <FontAwesomeIcon icon={faCrown} />
+              {player.rank}
+            </span>
+          </div>
+          <p class="account-profile__status">
+            <span class="account-profile__dot"></span>
+            {player.status}
+          </p>
+        </div>
+      </div>
+
+      <Button variant="outline">
+        <FontAwesomeIcon icon={faEdit} />
+        ویرایش پروفایل
+      </Button>
+    </section>
+
+    <section class="account-stats" aria-label="آمار بازیکن">
+      {
+        stats.map((stat) => (
+          <div class="account-stat">
+            <span class="account-stat__icon">
+              <FontAwesomeIcon icon={stat.icon} />
+            </span>
+            <span class="account-stat__label">{stat.label}</span>
+            <strong class="account-stat__value">{stat.value}</strong>
+          </div>
+        ))
+      }
+    </section>
+
+    <div class="account-page__layout">
+      <section class="account-card" aria-labelledby="account-info-title">
+        <div class="account-card__header">
+          <span class="account-card__icon">
+            <FontAwesomeIcon icon={faShieldAlt} />
+          </span>
+          <h2 id="account-info-title" class="account-card__title">
+            اطلاعات بازیکن
+          </h2>
+        </div>
+
+        <dl class="account-details">
+          {
+            details.map((detail) => (
+              <div class="account-details__row">
+                <dt class="account-details__label">
+                  <FontAwesomeIcon icon={detail.icon} />
+                  {detail.label}
+                </dt>
+                <dd class="account-details__value">{detail.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="account-card" aria-labelledby="account-actions-title">
+        <div class="account-card__header">
+          <span class="account-card__icon">
+            <FontAwesomeIcon icon={faKey} />
+          </span>
+          <h2 id="account-actions-title" class="account-card__title">
+            مدیریت حساب
+          </h2>
+        </div>
+
+        <ul class="account-actions">
+          {
+            actions.map((action) => (
+              <li class:list={["account-action", action.danger && "account-action--danger"]}>
+                <span class="account-action__icon">
+                  <FontAwesomeIcon icon={action.icon} />
+                </span>
+                <div class="account-action__text">
+                  <h3 class="account-action__title">{action.title}</h3>
+                  <p class="account-action__description">{action.description}</p>
+                </div>
+                <Button variant={action.danger ? "outline" : "ghost"} size="sm">
+                  {action.danger ? "حذف" : "مدیریت"}
+                </Button>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </article>
+</Layout>
