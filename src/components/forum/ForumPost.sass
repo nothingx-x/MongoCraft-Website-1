@@ -1,0 +1,223 @@
+@use '../../styles/abstracts' as *
+
+.forum-post
+  display: grid
+  grid-template-columns: minmax(0, 1fr)
+  border: 1px solid #b9c1b2
+  border-radius: 6px
+  background-color: #fff
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06)
+  overflow: hidden
+
+  &__author
+    display: grid
+    grid-template-columns: auto minmax(0, 1fr)
+    align-items: center
+    gap: torem(10)
+    padding: torem(12) torem(14)
+    border-bottom: 1px solid #d5dbd0
+    background-color: #eef3ea
+    text-align: center
+
+    @include media-up($breakpoint-md)
+      display: flex
+      flex-direction: column
+      align-items: center
+      gap: torem(8)
+      padding: torem(16) torem(12)
+      border-bottom: 0
+      border-inline-end: 1px solid #d5dbd0
+
+  &__author-info
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: torem(4)
+    min-width: 0
+
+    @include media-up($breakpoint-md)
+      align-items: center
+
+  &__username
+    color: #24551f
+    font-size: $font-size-base * 0.98
+    font-weight: 800
+    line-height: 1.4
+    word-break: break-word
+
+  &__rank
+    display: inline-block
+    padding: torem(2) torem(7)
+    border: 1px solid #b6c9a9
+    border-radius: 4px
+    background-color: #dfead6
+    color: #3d6135
+    font-size: $font-size-small * 0.95
+    font-weight: 600
+    line-height: 1.5
+
+  &__online
+    display: inline-flex
+    align-items: center
+    gap: torem(5)
+    color: #7a8472
+    font-size: $font-size-small * 0.92
+
+    &.is-online
+      color: #2f7d32
+
+  &__online-dot
+    width: torem(7)
+    height: torem(7)
+    border-radius: 50%
+    background-color: currentColor
+
+  &__author-stats
+    display: flex
+    flex-direction: row
+    gap: torem(12)
+    margin: 0
+    padding-top: torem(8)
+    border-top: 1px dashed #c6d0be
+    color: #66705f
+    font-size: $font-size-small * 0.92
+    line-height: 1.6
+
+    @include media-up($breakpoint-md)
+      flex-direction: column
+      gap: torem(4)
+      width: 100%
+
+  &__author-stat
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: torem(8)
+
+    dt,
+    dd
+      margin: 0
+
+    dt
+      color: #77816f
+
+    dd
+      font-weight: 600
+      color: #44503d
+
+  &__main
+    display: flex
+    flex-direction: column
+    min-width: 0
+
+  &__meta
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: torem(10)
+    padding: torem(8) torem(14)
+    border-bottom: 1px solid #e3e7df
+    background-color: #f7f9f5
+    color: #6f7968
+    font-size: $font-size-small * 0.95
+
+  &__date
+    line-height: 1.6
+
+  &__number
+    color: #4b6b44
+    font-weight: 700
+    text-decoration: none
+
+    &:hover
+      text-decoration: underline
+
+  &__content
+    display: flex
+    flex-direction: column
+    gap: torem(10)
+    padding: torem(16) torem(14)
+    color: #2f352b
+    font-size: $font-size-base * 0.98
+    line-height: 2
+    word-break: break-word
+    overflow-wrap: anywhere
+
+    p
+      margin: 0
+
+  &__signature
+    margin: 0 torem(14) torem(12)
+    padding-top: torem(10)
+    border-top: 1px dashed #d5dbd0
+    color: #7b8574
+    font-size: $font-size-small * 1.02
+    line-height: 1.8
+
+  &__actions
+    display: flex
+    align-items: center
+    flex-wrap: wrap
+    gap: torem(6)
+    padding: torem(8) torem(14)
+    border-top: 1px solid #e3e7df
+    background-color: #f7f9f5
+
+  &__action
+    display: inline-flex
+    align-items: center
+    gap: torem(5)
+    padding: torem(4) torem(8)
+    border: 1px solid transparent
+    border-radius: 4px
+    background: none
+    color: #55734d
+    font-family: inherit
+    font-size: $font-size-small * 1.02
+    font-weight: 600
+    cursor: pointer
+    transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out
+
+    &:hover
+      border-color: #c5d3bc
+      background-color: #eaf1e4
+
+    &:focus-visible
+      outline: 2px solid #2f7d32
+      outline-offset: 2px
+
+    @media (prefers-reduced-motion: reduce)
+      transition: none
+
+  &--op
+    border-color: #9fb694
+    box-shadow: 0 2px 5px rgba(38, 80, 35, 0.08)
+
+    .forum-post__author
+      background-color: #e6f0df
+
+    .forum-post__meta
+      background-color: #f1f7ed
+
+  &--reply
+    margin-top: torem(10)
+    border-color: #cdd6c6
+    box-shadow: none
+    background-color: #fbfcfa
+
+    .forum-post__author
+      background-color: #f0f4ec
+      padding-block: torem(10)
+
+    .forum-post__content
+      padding-block: torem(12)
+      font-size: $font-size-base * 0.94
+
+    .forum-post__actions
+      display: none
+
+  @include media-up($breakpoint-md)
+    grid-template-columns: torem(150) minmax(0, 1fr)
+
+    &--reply
+      grid-template-columns: torem(132) minmax(0, 1fr)

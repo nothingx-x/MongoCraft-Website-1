@@ -10,6 +10,7 @@ import { faStore } from "@fortawesome/free-solid-svg-icons/faStore";
 import { faScroll } from "@fortawesome/free-solid-svg-icons/faScroll";
 import { faCircleInfo } from "@fortawesome/free-solid-svg-icons/faCircleInfo";
 import { faClose } from "@fortawesome/free-solid-svg-icons/faClose";
+import { faComments } from "@fortawesome/free-solid-svg-icons/faComments";
 
 function HeaderMobile() {
   const { close } = useBottomBar();
@@ -37,6 +38,12 @@ function HeaderMobile() {
           <a href={"/"} className={"header-mobile__nav-card"}>
             <FontAwesomePreact icon={faHouse} />
             خانه
+          </a>
+        </li>
+        <li>
+          <a href={"/forum"} className={"header-mobile__nav-card"}>
+            <FontAwesomePreact icon={faComments} />
+            انجمن
           </a>
         </li>
         <li>

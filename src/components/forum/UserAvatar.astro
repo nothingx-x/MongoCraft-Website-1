@@ -1,0 +1,21 @@
+---
+import type { ForumUser } from "@/data/forum";
+import "./UserAvatar.sass";
+
+interface Props {
+  user: ForumUser;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { user, size = "md", class: className } = Astro.props;
+const initials = user.username.slice(0, 2).toUpperCase();
+---
+
+<span
+  class:list={["forum-avatar", `forum-avatar--${size}`, className]}
+  style={`--forum-avatar-color: ${user.avatarColor}`}
+  aria-hidden="true"
+>
+  {initials}
+</span>

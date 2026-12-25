@@ -1,0 +1,286 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/ui/Button";
+import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
+import UserAvatar from "@/components/forum/UserAvatar.astro";
+import ForumPost from "@/components/forum/ForumPost.astro";
+import {
+  forumUsers,
+  getForumCategory,
+  getForumThread,
+  getForumUser,
+  getThreadLastPost,
+  getThreadReplies,
+} from "@/data/forum";
+import { formatDate } from "@/lib/formatDate";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons/faArrowLeft";
+import { faCircleCheck } from "@fortawesome/free-solid-svg-icons/faCircleCheck";
+import { faClock } from "@fortawesome/free-solid-svg-icons/faClock";
+import { faComments } from "@fortawesome/free-solid-svg-icons/faComments";
+import { faEye } from "@fortawesome/free-solid-svg-icons/faEye";
+import { faLock } from "@fortawesome/free-solid-svg-icons/faLock";
+import { faReply } from "@fortawesome/free-solid-svg-icons/faReply";
+import { faThumbtack } from "@fortawesome/free-solid-svg-icons/faThumbtack";
+import { faUser } from "@fortawesome/free-solid-svg-icons/faUser";
+import "@/styles/pages/forum.sass";
+import "@/styles/pages/forum_thread.sass";
+
+const { slug } = Astro.params;
+const thread = slug ? getForumThread(slug) : undefined;
+
+if (!thread) {
+  return new Response("موضوع انجمن پیدا نشد.", {
+    status: 404,
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
+
+const category = getForumCategory(thread.categoryId);
+const author = getForumUser(thread.authorId);
+const lastPost = getThreadLastPost(thread);
+const repliesCount = getThreadReplies(thread);
+const totalPosts = repliesCount + 1;
+
+const formatNumber = (value: number) => value.toLocaleString("fa-IR");
+
+let postNumber = 1;
+const comments = thread.comments.map((comment) => {
+  postNumber += 1;
+  const commentNumber = postNumber;
+  const commentAuthor = getForumUser(comment.authorId);
+
+  const replies = (comment.replies ?? []).map((reply) => {
+    postNumber += 1;
+    return {
+      number: postNumber,
+      author: getForumUser(reply.authorId),
+      content: reply.content,
+      createdAt: reply.createdAt,
+    };
+  });
+
+  return {
+    number: commentNumber,
+    author: commentAuthor,
+    content: comment.content,
+    createdAt: comment.createdAt,
+    signature: comment.signature,
+    replies,
+  };
+});
+
+const rules = [
+  "قبل از ساخت موضوع جدید، جستجو کنید تا موضوع تکراری ایجاد نشود.",
+  "احترام به همه بازیکنان و اعضای تیم الزامی است.",
+  "از ارسال اسپم، تبلیغات و لینک‌های نامعتبر خودداری کنید.",
+  "گزارش باگ‌ها و مشکلات فنی را در بخش پشتیبانی بنویسید.",
+];
+---
+
+<Layout>
+  <div class="forum-thread-page">
+    <nav class="forum-breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span aria-hidden="true">/</span>
+      <a href="/forum">انجمن</a>
+      <span aria-hidden="true">/</span>
+      <span>{category.title}</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{thread.title}</span>
+    </nav>
+
+    <div class="forum-thread-layout">
+      <main class="forum-thread-main">
+        <header class="forum-thread-header">
+          <div class="forum-thread-header__top">
+            <span class="forum-thread-header__category">
+              <FontAwesomeIcon icon={category.icon} />
+              {category.title}
+            </span>
+            <div class="forum-thread-header__flags">
+              {
+                thread.pinned && (
+                  <span class="forum-tag">
+                    <FontAwesomeIcon icon={faThumbtack} />
+                    سنجاق‌شده
+                  </span>
+                )
+              }
+              {
+                thread.locked && (
+                  <span class="forum-tag forum-tag--locked">
+                    <FontAwesomeIcon icon={faLock} />
+                    قفل‌شده
+                  </span>
+                )
+              }
+            </div>
+          </div>
+
+          <h1 class="forum-thread-header__title">{thread.title}</h1>
+
+          <div class="forum-thread-header__meta">
+            <span>
+              <FontAwesomeIcon icon={faUser} />
+              {author.username}
+            </span>
+            <span>
+              <FontAwesomeIcon icon={faClock} />
+              <time datetime={thread.createdAt}>{formatDate(thread.createdAt)}</time>
+            </span>
+            <span>
+              <FontAwesomeIcon icon={faComments} />
+              {formatNumber(totalPosts)} ارسال
+            </span>
+            <span>
+              <FontAwesomeIcon icon={faEye} />
+              {formatNumber(thread.views)} بازدید
+            </span>
+          </div>
+        </header>
+
+        <div class="forum-thread-toolbar">
+          <span class="forum-thread-toolbar__count">
+            {formatNumber(repliesCount)} پاسخ
+          </span>
+          <Button type="button" size="sm">
+            <FontAwesomeIcon icon={faReply} />
+            ارسال پاسخ
+          </Button>
+        </div>
+
+        <section class="forum-thread-posts" aria-label="ارسال‌های موضوع">
+          <ForumPost
+            author={author}
+            content={thread.content}
+            createdAt={thread.createdAt}
+            postNumber={1}
+            signature={thread.signature}
+            variant="op"
+          />
+
+          {
+            comments.map((comment) => (
+              <div class="forum-comment">
+                <ForumPost
+                  author={comment.author}
+                  content={comment.content}
+                  createdAt={comment.createdAt}
+                  postNumber={comment.number}
+                  signature={comment.signature}
+                  variant="comment"
+                />
+
+                {comment.replies.length > 0 && (
+                  <div class="forum-comment__replies" aria-label="پاسخ‌ها">
+                    {comment.replies.map((reply) => (
+                      <ForumPost
+                        author={reply.author}
+                        content={reply.content}
+                        createdAt={reply.createdAt}
+                        postNumber={reply.number}
+                        variant="reply"
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="forum-reply-box" aria-labelledby="forum-reply-title">
+          <h2 id="forum-reply-title" class="forum-reply-box__title">
+            <FontAwesomeIcon icon={faReply} />
+            ارسال پاسخ
+          </h2>
+
+          {
+            thread.locked ? (
+              <p class="forum-reply-box__locked">
+                <FontAwesomeIcon icon={faLock} />
+                این موضوع قفل شده و امکان ارسال پاسخ جدید وجود ندارد.
+              </p>
+            ) : (
+              <form class="forum-reply-box__form">
+                <label class="forum-reply-box__label" for="reply-content">
+                  متن پاسخ
+                </label>
+                <textarea
+                  id="reply-content"
+                  name="content"
+                  class="forum-reply-box__textarea"
+                  rows={5}
+                  placeholder="پاسخ خود را اینجا بنویسید..."
+                  required
+                ></textarea>
+                <div class="forum-reply-box__actions">
+                  <span>با ارسال پاسخ، قوانین انجمن را می‌پذیرید.</span>
+                  <Button type="button">ارسال پاسخ</Button>
+                </div>
+              </form>
+            )
+          }
+        </section>
+      </main>
+
+      <aside class="forum-thread-aside">
+        <section class="forum-widget" aria-labelledby="thread-author-title">
+          <h2 id="thread-author-title" class="forum-widget__title">
+            <FontAwesomeIcon icon={faUser} />
+            نویسنده موضوع
+          </h2>
+          <div class="forum-thread-author">
+            <UserAvatar user={author} size="lg" />
+            <div class="forum-thread-author__text">
+              <span class="forum-thread-author__name">{author.username}</span>
+              <span class="forum-thread-author__rank">{author.rank}</span>
+            </div>
+          </div>
+          <dl class="forum-thread-info">
+            <div class="forum-thread-info__row">
+              <dt>تاریخ عضویت</dt>
+              <dd>
+                <time datetime={author.joinedAt}>{formatDate(author.joinedAt)}</time>
+              </dd>
+            </div>
+            <div class="forum-thread-info__row">
+              <dt>تعداد ارسال‌ها</dt>
+              <dd>{formatNumber(author.posts)}</dd>
+            </div>
+            <div class="forum-thread-info__row">
+              <dt>آخرین فعالیت موضوع</dt>
+              <dd>{formatDate(lastPost.date)}</dd>
+            </div>
+            <div class="forum-thread-info__row">
+              <dt>آخرین پاسخ‌دهنده</dt>
+              <dd>{lastPost.user.username}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="forum-widget" aria-labelledby="forum-rules-title">
+          <h2 id="forum-rules-title" class="forum-widget__title">
+            <FontAwesomeIcon icon={faCircleCheck} />
+            قوانین انجمن
+          </h2>
+          <ul class="forum-thread-rules">
+            {
+              rules.map((rule) => (
+                <li>
+                  <FontAwesomeIcon icon={faCircleCheck} />
+                  <span>{rule}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <Button as="a" href="/forum" variant="outline" fullWidth>
+          <FontAwesomeIcon icon={faArrowLeft} />
+          بازگشت به انجمن
+        </Button>
+      </aside>
+    </div>
+  </div>
+</Layout>

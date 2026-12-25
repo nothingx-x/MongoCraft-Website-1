@@ -1,0 +1,231 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/ui/Button";
+import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
+import UserAvatar from "@/components/forum/UserAvatar.astro";
+import {
+  forumCategories,
+  forumThreads,
+  forumUsers,
+  getForumCategory,
+  getForumUser,
+  getLatestThreads,
+  getThreadLastActivity,
+  getThreadLastPost,
+  getThreadReplies,
+  getThreadsByCategory,
+} from "@/data/forum";
+import { formatDate } from "@/lib/formatDate";
+import { faComments } from "@fortawesome/free-solid-svg-icons/faComments";
+import { faFire } from "@fortawesome/free-solid-svg-icons/faFire";
+import { faLock } from "@fortawesome/free-solid-svg-icons/faLock";
+import { faMessage } from "@fortawesome/free-solid-svg-icons/faMessage";
+import { faPenToSquare } from "@fortawesome/free-solid-svg-icons/faPenToSquare";
+import { faThumbtack } from "@fortawesome/free-solid-svg-icons/faThumbtack";
+import { faUsers } from "@fortawesome/free-solid-svg-icons/faUsers";
+import "@/styles/pages/forum.sass";
+
+const formatNumber = (value: number) => value.toLocaleString("fa-IR");
+
+const categories = forumCategories.map((category) => ({
+  ...category,
+  threads: getThreadsByCategory(category.id),
+}));
+
+const latestThreads = getLatestThreads(6);
+const onlineUsers = forumUsers.filter((user) => user.online);
+const totalReplies = forumThreads.reduce(
+  (total, thread) => total + getThreadReplies(thread),
+  0,
+);
+---
+
+<Layout>
+  <div class="forum-page">
+    <nav class="forum-breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">انجمن</span>
+    </nav>
+
+    <header class="forum-hero">
+      <div class="forum-hero__text">
+        <span class="forum-hero__eyebrow">MONGO CRAFT COMMUNITY</span>
+        <h1 class="forum-hero__title">انجمن مونگو کرفت</h1>
+        <p class="forum-hero__lead">
+          جایی برای گفتگو، پرسش و پاسخ، آموزش و معامله میان بازیکنان سرور.
+          آخرین موضوع‌ها به تفکیک دسته‌بندی اینجا نمایش داده می‌شوند.
+        </p>
+      </div>
+      <Button class="forum-hero__new" type="button">
+        <FontAwesomeIcon icon={faPenToSquare} />
+        موضوع جدید
+      </Button>
+    </header>
+
+    <div class="forum-layout">
+      <div class="forum-main">
+        {
+          categories.map((category) => (
+            <section class="forum-category" aria-labelledby={`category-${category.id}`}>
+              <header class="forum-category__header">
+                <span class="forum-category__icon">
+                  <FontAwesomeIcon icon={category.icon} />
+                </span>
+                <div class="forum-category__text">
+                  <h2 id={`category-${category.id}`} class="forum-category__title">
+                    {category.title}
+                  </h2>
+                  <p class="forum-category__description">{category.description}</p>
+                </div>
+                <span class="forum-category__count">
+                  {formatNumber(category.threads.length)} موضوع
+                </span>
+              </header>
+
+              <div class="forum-table">
+                <div class="forum-table__head" aria-hidden="true">
+                  <span>موضوع</span>
+                  <span>نویسنده</span>
+                  <span>پاسخ‌ها</span>
+                  <span>بازدیدها</span>
+                  <span>آخرین ارسال</span>
+                </div>
+
+                <ul class="forum-table__list">
+                  {category.threads.map((thread) => {
+                    const author = getForumUser(thread.authorId);
+                    const lastPost = getThreadLastPost(thread);
+                    const replies = getThreadReplies(thread);
+
+                    return (
+                      <li class="forum-row">
+                        <div class="forum-row__topic">
+                          <span
+                            class:list={[
+                              "forum-row__icon",
+                              thread.pinned && "is-pinned",
+                              thread.locked && "is-locked",
+                            ]}
+                          >
+                            <FontAwesomeIcon
+                              icon={
+                                thread.pinned
+                                  ? faThumbtack
+                                  : thread.locked
+                                    ? faLock
+                                    : faComments
+                              }
+                            />
+                          </span>
+                          <div class="forum-row__topic-text">
+                            <a class="forum-row__title" href={`/forum/${thread.slug}`}>
+                              {thread.title}
+                            </a>
+                            <div class="forum-row__tags">
+                              {thread.pinned && <span class="forum-tag">سنجاق‌شده</span>}
+                              {thread.locked && <span class="forum-tag forum-tag--locked">قفل‌شده</span>}
+                              <span class="forum-row__starter">
+                                شروع توسط {author.username}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="forum-row__author">
+                          <UserAvatar user={author} size="sm" />
+                          <span>{author.username}</span>
+                        </div>
+
+                        <span class="forum-row__replies">{formatNumber(replies)}</span>
+                        <span class="forum-row__views">{formatNumber(thread.views)}</span>
+
+                        <div class="forum-row__last">
+                          <UserAvatar user={lastPost.user} size="sm" />
+                          <div class="forum-row__last-text">
+                            <span class="forum-row__last-user">{lastPost.user.username}</span>
+                            <time datetime={lastPost.date}>{formatDate(lastPost.date)}</time>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </section>
+          ))
+        }
+      </div>
+
+      <aside class="forum-sidebar">
+        <section class="forum-widget" aria-labelledby="widget-latest">
+          <h2 id="widget-latest" class="forum-widget__title">
+            <FontAwesomeIcon icon={faFire} />
+            آخرین ارسال‌ها
+          </h2>
+          <ul class="forum-latest">
+            {
+              latestThreads.map((thread) => {
+                const lastPost = getThreadLastPost(thread);
+                const category = getForumCategory(thread.categoryId);
+                return (
+                  <li class="forum-latest__item">
+                    <UserAvatar user={lastPost.user} size="sm" />
+                    <div class="forum-latest__text">
+                      <a href={`/forum/${thread.slug}`}>{thread.title}</a>
+                      <span>
+                        {category.title} · {formatDate(getThreadLastActivity(thread))}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </section>
+
+        <section class="forum-widget" aria-labelledby="widget-stats">
+          <h2 id="widget-stats" class="forum-widget__title">
+            <FontAwesomeIcon icon={faMessage} />
+            آمار انجمن
+          </h2>
+          <dl class="forum-stats">
+            <div class="forum-stats__row">
+              <dt>موضوع‌ها</dt>
+              <dd>{formatNumber(forumThreads.length)}</dd>
+            </div>
+            <div class="forum-stats__row">
+              <dt>پاسخ‌ها</dt>
+              <dd>{formatNumber(totalReplies)}</dd>
+            </div>
+            <div class="forum-stats__row">
+              <dt>اعضا</dt>
+              <dd>{formatNumber(forumUsers.length)}</dd>
+            </div>
+            <div class="forum-stats__row">
+              <dt>آنلاین</dt>
+              <dd>{formatNumber(onlineUsers.length)}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="forum-widget" aria-labelledby="widget-online">
+          <h2 id="widget-online" class="forum-widget__title">
+            <FontAwesomeIcon icon={faUsers} />
+            کاربران آنلاین
+          </h2>
+          <ul class="forum-online">
+            {
+              onlineUsers.map((user) => (
+                <li class="forum-online__item">
+                  <UserAvatar user={user} size="sm" />
+                  <span>{user.username}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,88 @@
+---
+import type { ForumUser } from "@/data/forum";
+import { formatDate } from "@/lib/formatDate";
+import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
+import UserAvatar from "./UserAvatar.astro";
+import { faQuoteLeft } from "@fortawesome/free-solid-svg-icons/faQuoteLeft";
+import { faReply } from "@fortawesome/free-solid-svg-icons/faReply";
+import "./ForumPost.sass";
+
+interface Props {
+  author: ForumUser;
+  content: string[];
+  createdAt: string;
+  postNumber: number;
+  signature?: string;
+  variant?: "op" | "comment" | "reply";
+}
+
+const {
+  author,
+  content,
+  createdAt,
+  postNumber,
+  signature,
+  variant = "comment",
+} = Astro.props;
+---
+
+<article
+  id={`post-${postNumber}`}
+  class:list={["forum-post", `forum-post--${variant}`]}
+>
+  <aside class="forum-post__author">
+    <UserAvatar user={author} size={variant === "reply" ? "sm" : "md"} />
+    <div class="forum-post__author-info">
+      <span class="forum-post__username">{author.username}</span>
+      <span class="forum-post__rank">{author.rank}</span>
+      <span class="forum-post__online" class:list={{ "is-online": author.online }}>
+        <span class="forum-post__online-dot"></span>
+        {author.online ? "آنلاین" : "آفلاین"}
+      </span>
+    </div>
+    <dl class="forum-post__author-stats">
+      <div class="forum-post__author-stat">
+        <dt>عضویت</dt>
+        <dd>
+          <time datetime={author.joinedAt}>{formatDate(author.joinedAt)}</time>
+        </dd>
+      </div>
+      <div class="forum-post__author-stat">
+        <dt>ارسال‌ها</dt>
+        <dd>{author.posts.toLocaleString("fa-IR")}</dd>
+      </div>
+    </dl>
+  </aside>
+
+  <div class="forum-post__main">
+    <header class="forum-post__meta">
+      <time class="forum-post__date" datetime={createdAt}>
+        {formatDate(createdAt)}
+      </time>
+      <a class="forum-post__number" href={`#post-${postNumber}`}>
+        #{postNumber.toLocaleString("fa-IR")}
+      </a>
+    </header>
+
+    <div class="forum-post__content">
+      {content.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    {
+      signature && (
+        <footer class="forum-post__signature">{signature}</footer>
+      )
+    }
+
+    <div class="forum-post__actions">
+      <button type="button" class="forum-post__action">
+        <FontAwesomeIcon icon={faQuoteLeft} />
+        نقل قول
+      </button>
+      <button type="button" class="forum-post__action">
+        <FontAwesomeIcon icon={faReply} />
+        پاسخ
+      </button>
+    </div>
+  </div>
+</article>
