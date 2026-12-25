@@ -1,0 +1,35 @@
+---
+import AuthLayout from "@/layouts/AuthLayout.astro";
+import "@/styles/pages/login.sass";
+import { Image } from "astro:assets";
+import heroImage from "@/assets/mongocraft-logo.png";
+import ForgotPasswordClient from "./ForgotPasswordClient";
+---
+
+<AuthLayout>
+  <div class="login">
+    <div class="login__panel">
+      <div class="login__form">
+        <div class="login__header">
+          <h1 class="login__title">بازیابی رمزعبور</h1>
+          <p class="login__subtitle">
+            با وارد کردن ایمیل خود رمزعبورتان را بازیابی کنید
+          </p>
+        </div>
+        <ForgotPasswordClient />
+      </div>
+    </div>
+
+    <div class="login__media">
+      <Image
+        src={heroImage}
+        alt="لوگوی مونگو کرفت"
+        class="login__image"
+        width={heroImage.width}
+        height={heroImage.height}
+        quality={"max"}
+        loading="lazy"
+      />
+    </div>
+  </div>
+</AuthLayout>
