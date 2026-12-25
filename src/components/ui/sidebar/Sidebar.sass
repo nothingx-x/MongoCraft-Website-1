@@ -158,17 +158,22 @@
     transition: none
 
 @include media-up($breakpoint-lg)
+  body:has(.sidebar-collapse) .footer
+    padding-inline-start: torem(266)
+
   .sidebar-toggle-button
     display: none
 
   .sidebar-collapse
-    position: sticky
-    top: torem(12)
+    position: fixed
+    top: torem(40)
+    inset-inline-start: 0
     z-index: 9
     display: block
     grid-template-rows: none
-    height: calc(100dvh - #{torem(24)})
-    margin-block: torem(57.6)
+    width: torem(250)
+    height: calc(100dvh - #{torem(40)})
+    margin-block: 0
     opacity: 1
     pointer-events: auto
     overflow: hidden
